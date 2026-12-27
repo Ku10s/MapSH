@@ -5,6 +5,7 @@ A phone web app for BLM and National Forest land in California, Nevada, Arizona 
 **A guide, not legal advice.** It can't see houses, people, posted signs or new orders. Check with the field office or ranger station the same day.
 
 - Land ownership: BLM Surface Management Agency records (close-up areas built in, elsewhere looked up live)
+- City limits, highways and coastline: US Census 2025. County limits: San Bernardino County Code 22.0101 to 22.0106, Riverside County Ord. 514
 - Roads: BLM route data and US Census TIGER 2025. Water: US Census TIGER 2025
 - Pictures and contours: USGS The National Map
 - Fire weather warnings and forecast: National Weather Service
