@@ -1,5 +1,5 @@
 // Offline support. App files are kept per version; pictures you saved stay until you clear the site's data.
-const V='app-2fe516fe57',D='59c82ef906',CORE=['./','manifest.webmanifest','icons/icon-192.png','data/idx.json',...['zones','blm','fs','no','ex','loc','city','st','sea','hwy','water','layers','x'].map(n=>`data/${n}.json?v=${D}`)];
+const V='app-74bbcbed84',D='59c82ef906',CORE=['./','manifest.webmanifest','icons/icon-192.png','data/idx.json',...['zones','blm','fs','no','ex','loc','city','st','sea','hwy','water','layers','x'].map(n=>`data/${n}.json?v=${D}`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('app-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 let n=0;const trim=async()=>{const c=await caches.open('seen-tiles'),k=await c.keys();await Promise.all(k.slice(0,Math.max(0,k.length-2500)).map(q=>c.delete(q)))};
