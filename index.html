@@ -435,7 +435,8 @@ h2,h3,.lph b,.iph b{font-family:var(--f);letter-spacing:0}
 .fdc{display:flex;align-items:center;gap:10px}.fdc span{flex:1}.fdc b{display:block}
 .hll{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 106px)}
 .trk{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;margin:4px 0 10px}.trk span{display:flex;align-items:center;gap:8px}.trk i{width:26px;flex:none;height:0}
-.ns{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 158px)}
+.note{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 160px)}.ns{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 206px)}
+@media(min-width:701px){.note{bottom:170px}}
 </style><script>
 {
 const C={r:'#0b57d0',d:'#0b57d0',t:'#7b1fa2',a:'#37474f',x:'var(--x)'};
@@ -1430,7 +1431,7 @@ const dbKeys=()=>dbP.then(d=>d?new Promise(r=>{try{const q=d.transaction('f').ob
 // ===== Weak-signal support: file queue, saved versions, Low data, connection status =====
 // Every data address carries the file's own checksum (IDX.h[path]=[crc,gzip bytes,raw bytes]) and every download is checked against it.
 // So a file from another version can never slip in under an old name, and a file that did not change is never downloaded twice.
-const PV='58e0d74538',DV='ae4da3af26',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
+const PV='71f2b46b5c',DV='ae4da3af26',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
 const lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let zOK=false,idxUp=()=>{};const idxP=new Promise(r=>idxUp=r),noSig=()=>navigator.onLine===false;
 // every closure file is in: the only state in which green may be drawn or "open" said
