@@ -404,7 +404,7 @@ h2,h3,.lph b,.iph b{font-family:var(--f);letter-spacing:0}
 .mini .cp{border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;margin:0 6px 6px 0;min-height:44px;padding:0 13px}
 @media(max-height:500px) and (min-width:560px){.sh,.mini,.rp{border-radius:0 22px 22px 0}}
 :where(button,a,summary,input):focus-visible{outline:3px solid light-dark(#0b5cad,#8cc4f0);outline-offset:2px}
-@media(prefers-reduced-motion:no-preference){@keyframes rise{from{transform:translateY(28px);opacity:.4}}.sh,.lp,.mini.on{animation:rise .2s cubic-bezier(.2,.8,.3,1)}}
+@media(prefers-reduced-motion:no-preference){@keyframes rise{from{transform:translateY(28px);opacity:.4}}#sh,.lp,#mini.on{animation:rise .2s cubic-bezier(.2,.8,.3,1)}}
 .lg{max-width:calc(100% - 24px)}#tq svg{flex:none}@media(max-width:379px){.lg{gap:0;padding:0 2px}.lg button{padding:0 4px;gap:4px;font-size:11.5px}.lg i{width:14px;height:12px}#ti{padding:0 14px}#tq{padding:0 12px;font-size:15px}}
 /* ===== Alignment: one 16px edge everywhere, one icon column, nothing cut off ===== */
 .fsn text{font-family:var(--f);font-weight:600;fill:light-dark(#1d2a20,#f2f6f3);stroke:light-dark(#ffffffe6,#0a100ccc);paint-order:stroke;stroke-linejoin:round}.pic .fsn text{fill:#fff;stroke:#0a100ccc}
@@ -1418,7 +1418,7 @@ const dbKeys=()=>dbP.then(d=>d?new Promise(r=>{try{const q=d.transaction('f').ob
 // ===== Weak-signal support: file queue, saved versions, Low data, connection status =====
 // Every data address carries the file's own checksum (IDX.h[path]=[crc,gzip bytes,raw bytes]) and every download is checked against it.
 // So a file from another version can never slip in under an old name, and a file that did not change is never downloaded twice.
-const PV='e0d1bb2123',DV='0eb061027e',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
+const PV='3b342ea89e',DV='0eb061027e',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
 const lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let zOK=false,idxUp=()=>{};const idxP=new Promise(r=>idxUp=r),noSig=()=>navigator.onLine===false;
 // every closure file is in: the only state in which green may be drawn or "open" said
