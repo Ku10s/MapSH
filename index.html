@@ -426,6 +426,10 @@ h2,h3,.lph b,.iph b{font-family:var(--f);letter-spacing:0}
 .co2 span{flex:1 0 auto!important}
 @media(max-width:374px),(max-height:500px) and (min-width:560px){.co2{flex-wrap:wrap}.co2 span{flex:1 0 100%!important;font-size:14px}.co2 .btn{flex:1}}
 #fp>*{flex:none}#fp .fl{max-height:none;overflow:visible}@media(max-height:640px){.shon .lg{display:none}}.rbt .btn:last-child:nth-child(odd){grid-column:1/-1}
+.fdo{position:absolute;z-index:3;left:12px;bottom:calc(58px + env(safe-area-inset-bottom));height:48px;padding:0 18px 0 14px;border:0;border-radius:16px;background:var(--act);color:var(--acti);font:650 16px/1 var(--f);display:flex;align-items:center;gap:8px;box-shadow:var(--lift);cursor:pointer}.fdo:active{transform:scale(.97)}.shon .fdo,.fullfv .fdo{display:none}
+.fdn{margin:6px 0 8px!important;color:var(--mute);font-size:14px;line-height:1.4}.fd h3{font:600 22px/1.2 var(--sg);margin:18px 0 0}.fd .seg2{margin:8px 0}
+.fd .fdl{list-style:none;margin:0;padding:0}.fd .fdl li{display:flex;align-items:center;gap:12px;margin:0;padding:0;border-bottom:1px solid var(--bd)}.fdl button{flex:1;min-width:0;min-height:60px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;padding:10px 0;cursor:pointer;display:flex;flex-direction:column;gap:2px}.fdl b{font-size:16.5px;font-weight:650}.fdl span{font-size:14.5px;line-height:1.35}.fdl small{font-size:13px;color:var(--mute)}.fdl i{font-style:normal;font-weight:600;font-size:14.5px;white-space:nowrap}
+.fdc{display:flex;align-items:center;gap:10px}.fdc span{flex:1}.fdc b{display:block}
 </style><script>
 {
 const C={r:'#0b57d0',d:'#0b57d0',t:'#7b1fa2',a:'#37474f',x:'var(--x)'};
@@ -1418,7 +1422,7 @@ const dbKeys=()=>dbP.then(d=>d?new Promise(r=>{try{const q=d.transaction('f').ob
 // ===== Weak-signal support: file queue, saved versions, Low data, connection status =====
 // Every data address carries the file's own checksum (IDX.h[path]=[crc,gzip bytes,raw bytes]) and every download is checked against it.
 // So a file from another version can never slip in under an old name, and a file that did not change is never downloaded twice.
-const PV='3b342ea89e',DV='0eb061027e',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
+const PV='e70524fea3',DV='b2616d3fcf',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
 const lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let zOK=false,idxUp=()=>{};const idxP=new Promise(r=>idxUp=r),noSig=()=>navigator.onLine===false;
 // every closure file is in: the only state in which green may be drawn or "open" said
@@ -1538,7 +1542,7 @@ let rcT=0;const redrawC=()=>{if(!clB)redraw();else if(!rcT)rcT=setTimeout(()=>{r
 // every closure and land file is in: nothing is drawn green or called open before this
 const allIn=()=>clOK();
 // files any saved map needs, besides the ones for its own area
-const BF=['zones','blm','fs','no','ex','loc','city','st','sea','hwy','water','layers','ocean','x'].map(n=>`data/${n}.json`);
+const BF=['zones','blm','fs','no','ex','loc','city','st','sea','hwy','water','layers','ocean','x','find'].map(n=>`data/${n}.json`);
 // ---- geometry ----
 const lx=x=>x*1e-5*CL*K*MS;
 // number lists ship as short text: 5 bits a character, zigzag, low bits first
@@ -1647,7 +1651,7 @@ let cBare=false;function drawC(force){const r=svg.getBoundingClientRect(),W=r.wi
  list.forEach((A,i)=>A.over=list.slice(i+1).filter(B=>!B.ext&&(!A.grid||B.d.r&&B.d.r.ok)&&B.x<A.x+A.w/MS&&B.x+B.w/MS>A.x&&B.y<A.y+A.h/MS&&B.y+B.h/MS>A.y));
  for(const A of list)A.ext||need(A,'l');for(const A of list)drawBase(A,s);hlBase(s,vw,dpr);drawStatus(list,s,vw,dpr);hlSteep(s,vw,dpr);drawHy(s,vw,dpr);for(const A of list)drawA(A,v,u,s,dpr,vw);
  cx2.save();drawFs(s,true);cx2.restore();
- drawWn(s,vw,dpr,u);drawRo(s,dpr);hlLine(s,dpr);drawMe(s,dpr);
+ drawWn(s,vw,dpr,u);drawFd(s,dpr);drawRo(s,dpr);hlLine(s,dpr);drawMe(s,dpr);
  if(pts.size&&cCost>22&&!cEnd)cEnd=1;segS();noteS(at,vw,list);cCost=cCost*.4+(performance.now()-t0)*.6}
 // BLM land across the four states, simplified; gives way to the exact land records inside each area box
 let OV=null,ovT=0,ovP=null;function ovLoad(){if(OV||ovT)return ovP;ovT=1;return ovP=getC('data/blm.json').then(d=>{OV=d.map(st=>{const p=new Path2D();st=st.filter(r=>{const a=unS(r);let x=0,y=0,A=1e9,B=1e9,C=-1e9,D=-1e9;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];A=Math.min(A,x);C=Math.max(C,x);B=Math.min(B,y);D=Math.max(D,y)}const la=31+(B+D)*.0005,lo=-125+(A+C)*.0005;return C-A>400||stateOf(la,lo)||stateNear(la,lo).length});let b=[1e9,1e9,-1e9,-1e9];st.forEach(r=>{const a=unS(r);let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];const q=px(31+y*.001,-125+x*.001);i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]);if(q[0]<b[0])b[0]=q[0];if(q[0]>b[2])b[2]=q[0];if(q[1]<b[1])b[1]=q[1];if(q[1]>b[3])b[3]=q[1]}p.closePath()});return{p,b}});redrawC()}).catch(()=>{setTimeout(()=>{ovT=0;redraw()},15000)})}
@@ -2247,6 +2251,52 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SL.on){e.stopImmedi
 // ---- heights for the saved area: only when it is small (6.5 miles wide), at most 12 requests of about 100 KB ----
 async function hlSave(b,say){if((b[3]-b[1])*MPD*Math.cos((b[0]+b[2])/2*RAD)>6.5)return'';const v=[mX(b[1]),mY(b[0]),mX(b[3]),mY(b[2])];let T;for(const d of[28,40,56,80]){const q=16*d,x0=Math.floor(v[0]/q)*q,y1=Math.ceil(v[3]/q)*q;T=[];for(let y=y1;y>v[1];y-=184*d)for(let x=x0;x<v[2];x+=120*d)T.push({x0:x,y1:y,d,W:128,H:192});if(T.length<=12)break}
  const C=self.caches&&await caches.open('hill-saved').catch(()=>null);if(!C)return' Hill heights didn\'t save.';for(let i=0;i<T.length;i++){say(i/T.length);const u=hlUrl(T[i]);try{if(!await C.match(u)){await hlFetch(T[i],new AbortController(),'hill-saved')}}catch(e){return' Hill heights didn\'t save.'}}return''}
+
+// ===== Find a spot: worked-out places to park, stand and aim (data/find.json) plus the nearest mapped areas =====
+// row: kind, number, park la lo, stand la lo, target la lo, facing, target yards, walk yd, climb ft, hill rise ft, private land yd
+let FDD=null,fdT=0,FDS=null;const FDQ={k:'',w:0},fdMD=()=>{const d=new Date();return(d.getMonth()+1)*100+d.getDate()},fdGate=()=>fdMD()>=415&&fdMD()<1101;
+const fdKind={T:['Tumey Hills road','v'],C:['Panoche Road','w'],G:['New Idria Road','w']},fdNm=s=>`${fdKind[s[0]][0]} spot ${s[1]}`;
+const fdLoad=()=>FDD?Promise.resolve(FDD):getQ('data/find.json').then(d=>{FDD=d;redraw();return d});
+const fdMe=()=>GP?[GP.la,GP.lo,1]:[T0-(vb[1]+vb[3]/2)/K,(vb[0]+vb[2]/2)/(CL*K)+L0,0];
+const fdSun=a=>a>=45&&a<=150?'Morning sun is in your eyes':a>=210&&a<=315?'Afternoon sun is in your eyes':a>150&&a<210?'Midday winter sun is in your eyes':'Sun stays behind you';
+function fdShow(on){const e=$('fd');e.hidden=!on;if(on){lpShow(false);ipShow(false);fpShow(false);shClose();$('mini').classList.remove('on');fdDraw();fdLoad().then(fdDraw,()=>{fdT=1;fdDraw()});$('fdx').focus({preventScroll:true})}}
+function fdDraw(){if($('fd').hidden)return;const m=fdMe(),seg=(k,v,L)=>`<div class="seg2">${L.map(([q,t])=>`<button data-fq="${k},${q}" aria-pressed="${v==q}">${t}</button>`).join('')}</div>`;
+ let h=seg('k',FDQ.k,[['','Any'],['w','Walk in'],['v','Drive in']])+seg('w',FDQ.w,[[0,'Any walk'],[200,'200 yd'],[300,'300 yd']]);
+ h+=`<h3>Exact spots</h3><p class="fdn">Panoche, Tumey and Griswold only so far. Found from maps, not visited</p>`;
+ if(!FDD)h+=`<p class="fdn">${fdT?'The list didn\'t load. Close this and try again':'Loading…'}</p>`;
+ else{const L=FDD.s.map((s,i)=>[s,i,hav(m[0],m[1],s[2],s[3])]).filter(([s])=>(!FDQ.k||fdKind[s[0]][1]===FDQ.k)&&(!+FDQ.w||s[10]<=+FDQ.w)).sort((a,b)=>a[2]-b[2]);
+  h+=L.length?`<ul class="fdl">${L.map(([s,i,d])=>`<li><button data-fi="${i}"><b>${fdNm(s)}</b><span>${s[10]} yd walk, hill rises ${Math.round(s[12]/10)*10} ft, faces ${cmp(s[8])}</span><small>${s[0]==='T'?fdGate()?'Gate shut to cars in this season':'Gate must be open: call 831-582-2200':'From the county road'}</small></button><i>${fmtMi(d)}</i></li>`).join('')}</ul>`:'<p class="fdn">None match. Pick a longer walk</p>'}
+ const O=P.map((p,i)=>[p,i,hav(m[0],m[1],p[3],p[4]),spotStat(p)]).filter(([p,,,k])=>(p[1]==='d'||p[1]==='r')&&k[0]!=='no').sort((a,b)=>a[2]-b[2]).slice(0,10);
+ h+=`<h3>Nearest areas and ranges</h3><p class="fdn">The exact place to stand isn't worked out yet</p><ul class="fdl">${O.map(([p,i,d,k])=>`<li><button data-fp="${i}"><b>${esc(p[0])}</b><span>${p[1]==='r'?'Shooting range':k[1]}${GETIN[p[0]]?', '+GETIN[p[0]][1].toLowerCase():''}</span></button><i>${fmtMi(d)}</i></li>`).join('')}</ul>`;
+ $('fdb').innerHTML=`<p class="fdn">Straight-line miles from ${m[2]?'you':'the middle of the map. Turn on GPS to measure from you'}</p>`+h}
+async function fdSheet(i){const s=FDD.s[i],n=++ptN,[k,,pa,po,a,o,ta,to,az,td,w,cl,up,pv]=s;FDS=s;PIN=null;fdShow(false);
+ const dist=td.map(x=>x+'').join(' or '),gt=k==='T',shut=gt&&fdGate(),draw=(q,t,top,fw)=>{shOpen(`<h2>${fdNm(s)}</h2>${q?pill(q,t):'<span class="pl p-w">Checking…</span>'}<span class="ty">BLM land</span><div class="gi gi-${fdKind[k][1]}"><b>${gt?'Drive in':'Park by the road'}, then walk ${w} yd</b><span>${gt?`${shut?'Cars are shut out in this season. ':''}Behind a BLM gate that closes Apr 15 and reopens around mid October. ${linkTel('Call first: 831-582-2200')}. Reports say the road gets rough uphill`:k==='C'?'Panoche Rd is dirt here and can\'t be driven when wet. Room to pull over isn\'t confirmed':'Room to pull over isn\'t confirmed'}</span></div>
+ <ul class="ln">${top.map(x=>`<li class="b">${esc(x)}</li>`).join('')}<li><b>Aim ${cmp(az)}</b> into the hill. Target at ${dist} yd. The hill climbs about ${Math.round(up/10)*10} ft behind it</li><li>The walk (straight line) ${Math.abs(cl)<15?'is nearly flat':cl>0?`climbs about ${Math.round(cl/10)*10} ft`:`drops about ${Math.round(-cl/10)*10} ft, so you climb back out`}. ${fdSun(az)}</li><li>Nearest non-BLM land: ${pv>1760?(pv/1760).toFixed(1)+' mi':Math.round(pv/10)*10+' yd'}. No mapped road or trail on the line of fire, up to 400 yd past the target</li><li class="b">Found from maps, not visited. Look for people, cattle, houses and trails before you shoot</li>${fw}${coLi(a,o)}<li class="hlc fdc"><span><b>Check the hill</b>Live USGS heights along this line</span><button class="btn o" data-fsl="${i}">Check</button></li>${gearLi(a,o,q||'check','BLM',null,null)}${hospLi(a,o)}</ul>
+ <div class="ac"><button class="btn" data-dr="${pa},${po}" data-nm="${fdNm(s)}: park here">Directions</button><button class="btn o" data-c150="${a},${o}">Check buildings</button><button class="btn o" data-pl="${a},${o}" data-nm="${fdNm(s)}">Save</button></div><div id="c150"></div>${grCard(a,o,q)}`)};
+ draw('','',[],'');fdFit();redraw();let r;try{r=await statAt(a,o)}catch(e){r={k:'check',why:['Land and closures not checked'],fw:[],fwBad:true}}
+ if(n!==ptN||sh.hidden)return;if(!r.cl)clRe(n,()=>fdSheet(i));const fw=r.fwBad?FWNO:FWOK;
+ if(r.fw.length)draw('no',"Don't shoot: fire warning",r.fw.map(q=>q.e+fwWhen(q.u)),'');
+ else if(r.k==='no')draw('no','No shooting',r.why.slice(0,2),'');
+ else if(fdGate())draw('check','Check first',['BLM bans target shooting here in fire season. In 2026 the ban lasted until Oct 26'],fw);
+ else if(r.k!=='open')draw('check','Check first',r.why.slice(0,2),fw);
+ else draw('open','Usually open',[],fw);fdFit()}
+// show parking, the walk and the target above the card
+function fdFit(){if(!FDS)return;const s=FDS,b=$('box').getBoundingClientRect(),q=sh.getBoundingClientRect(),wide=q.width<b.width-40,x0=wide?q.right-b.left:0,y1=wide?b.height:q.top-b.top,Q=[[s[2],s[3]],[s[4],s[5]],[s[6],s[7]]].map(p=>px(p[0],p[1])),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),cx=(Math.min(...X)+Math.max(...X))/2,cy=(Math.min(...Y)+Math.max(...Y))/2,u=Math.max((Math.max(...X)-Math.min(...X))/(b.width-x0-150),(Math.max(...Y)-Math.min(...Y))/Math.max(60,y1-210));
+ vb=[cx-(x0+(b.width-x0-50)/2)*u,cy-(125+(y1-20))/2*u,b.width*u,b.height*u];auto=false;setVB()}
+// BLM roads traced from BLM's own map of this area (Census roads miss some of them), and the chosen spot
+function drawFd(s,dpr){const c=cx2,at=(a,o)=>{const q=px(a,o);return[(q[0]-vb[0])*s,(q[1]-vb[1])*s]},mi=vb[2]*unitMi(36.6);c.save();c.setTransform(1,0,0,1,0,0);c.lineCap=c.lineJoin='round';
+ if(mi<16&&LY.rts){const[x0,y1]=at(36.45,-120.92),[x1,y0]=at(36.8,-120.55);if(x1>0&&x0<cv.width&&y1>0&&y0<cv.height){if(!FDD){if(!fdT){fdT=2;fdLoad().catch(()=>{fdT=1})}}
+  else for(const k of['P','T']){c.beginPath();let lb=null,bl=0;for(const l of FDD.rd[k]){let w=0,pr=null;for(let i=0;i<l.length;i+=2){const q=at(l[i],l[i+1]);i?c.lineTo(...q):c.moveTo(...q);if(pr)w+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);pr=q}const h=at(l[l.length>>2<<1],l[(l.length>>2<<1)+1]);if(w>bl&&h[0]>60*dpr&&h[1]>130*dpr&&h[0]<cv.width-150*dpr&&h[1]<cv.height-60*dpr){bl=w;lb=h}}
+   const sh_=k==='P';c.setLineDash([]);c.strokeStyle='#fff';c.lineWidth=5*dpr;c.stroke();c.strokeStyle=sh_?'#a3182f':'#5b3a1a';c.lineWidth=2.6*dpr;if(sh_)c.setLineDash([7*dpr,6*dpr]);c.stroke();c.setLineDash([]);
+   if(lb&&bl>90*dpr&&mi<9){const t=sh_?'BLM road, closed to cars':'BLM road';c.font=`600 ${12*dpr}px Barlow,-apple-system,sans-serif`;c.textBaseline='middle';c.lineWidth=4*dpr;c.strokeStyle='#ffffffe6';c.strokeText(t,lb[0]+9*dpr,lb[1]);c.fillStyle=sh_?'#8d1428':'#4a2e12';c.fillText(t,lb[0]+9*dpr,lb[1])}}}}
+ if(FDS&&!sh.hidden&&$('shb').querySelector('[data-fsl]')){const f=FDS,A=at(f[2],f[3]),B=at(f[4],f[5]),T=at(f[6],f[7]),ln=(p,q,w,col,d)=>{c.setLineDash(d||[]);c.beginPath();c.moveTo(...p);c.lineTo(...q);c.lineWidth=w*dpr;c.strokeStyle=col;c.stroke();c.setLineDash([])},dot=(p,r,col)=>{for(const[R,k]of[[r+2.5,'#fff'],[r,col]]){c.beginPath();c.arc(...p,R*dpr,0,7);c.fillStyle=k;c.fill()}};
+  ln(A,B,6,'#fff');ln(A,B,3.5,'#1a73e8',[.1,8*dpr]);ln(B,T,6.5,'#fff');ln(B,T,3.4,'#111');for(const[r,col]of[[10,'#fff'],[8,'#d3102f'],[5,'#fff'],[2.4,'#d3102f']]){c.beginPath();c.arc(...T,r*dpr,0,7);c.fillStyle=col;c.fill()}dot(B,7.5,'#00694f');dot(A,10,'#1a73e8');c.font=`700 ${13*dpr}px -apple-system,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('P',A[0],A[1]+.5*dpr)}
+ c.restore()}
+{const e=document.createElement('section');e.className='ip fd';e.id='fd';e.hidden=true;e.setAttribute('aria-label','Find a spot');e.innerHTML='<div class="iph"><b>Find a spot</b><button class="fvb" id="fdx" aria-label="Close find a spot">✕</button></div><div class="ipb" id="fdb"></div>';$('box').appendChild(e);
+ const b=document.createElement('button');b.className='fdo';b.id='fdo';b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg>Find a spot';$('box').appendChild(b);b.onclick=()=>fdShow(true)}
+$('fd').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;if(q.id==='fdx'){fdShow(false);$('fdo').focus({preventScroll:true})}else if(q.dataset.fq){const[k,v]=q.dataset.fq.split(',');FDQ[k]=k==='w'?+v:v;fdDraw()}else if(q.dataset.fi){fdSheet(+q.dataset.fi)}else if(q.dataset.fp){const i=+q.dataset.fp;fdShow(false);pick(i,false);closeUp(P[i][3],P[i][4],4)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fsl]');if(!b)return;const s=FDD.s[+b.dataset.fsl];SL.a=[s[4],s[5]];SL.k='open';FDS=null;hlTarget(s[6],s[7])});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fd').hidden){e.stopImmediatePropagation();fdShow(false);$('fdo').focus({preventScroll:true})}},true);
 
 function drawFs(s,on){if(!LY.own||!IDX)return;fsLoad();if(!FS)return;const c=cx2,v=[vb[0],vb[1],vb[0]+vb[2],vb[1]+vb[3]];c.setTransform(s,0,0,s,-vb[0]*s,-vb[1]*s);FS.forEach(f=>{if(f.x!==on||!hit(f.b,v))return;c.fillStyle=on?(BM==='map'?dark?'rgba(214,80,70,.34)':'rgba(214,70,60,.27)':'rgba(230,60,50,.26)'):(BM!=='map'?'rgba(127,210,120,.24)':dark?'rgba(110,185,105,.3)':'rgba(90,170,85,.36)');c.fill(f.p,'evenodd');if(on){c.strokeStyle='rgba(200,45,40,.75)';c.lineWidth=1.2*(devicePixelRatio||1)/s;c.stroke(f.p)}})}
 function drawBase(A,s){}
