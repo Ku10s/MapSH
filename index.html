@@ -1423,7 +1423,7 @@ const dbKeys=()=>dbP.then(d=>d?new Promise(r=>{try{const q=d.transaction('f').ob
 // ===== Weak-signal support: file queue, saved versions, Low data, connection status =====
 // Every data address carries the file's own checksum (IDX.h[path]=[crc,gzip bytes,raw bytes]) and every download is checked against it.
 // So a file from another version can never slip in under an old name, and a file that did not change is never downloaded twice.
-const PV='54f40dd67a',DV='538878cef0',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
+const PV='5e77927982',DV='4e0470b81c',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
 const lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let zOK=false,idxUp=()=>{};const idxP=new Promise(r=>idxUp=r),noSig=()=>navigator.onLine===false;
 // every closure file is in: the only state in which green may be drawn or "open" said
