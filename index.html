@@ -430,6 +430,7 @@ h2,h3,.lph b,.iph b{font-family:var(--f);letter-spacing:0}
 .fdn{margin:6px 0 8px!important;color:var(--mute);font-size:14px;line-height:1.4}.fd h3{font:600 22px/1.2 var(--sg);margin:18px 0 0}.fd .seg2{margin:8px 0}
 .fd .fdl{list-style:none;margin:0;padding:0}.fd .fdl li{display:flex;align-items:center;gap:12px;margin:0;padding:0;border-bottom:1px solid var(--bd)}.fdl button{flex:1;min-width:0;min-height:60px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;padding:10px 0;cursor:pointer;display:flex;flex-direction:column;gap:2px}.fdl b{font-size:16.5px;font-weight:650}.fdl span{font-size:14.5px;line-height:1.35}.fdl small{font-size:13px;color:var(--mute)}.fdl i{font-style:normal;font-weight:600;font-size:14.5px;white-space:nowrap}
 .fdc{display:flex;align-items:center;gap:10px}.fdc span{flex:1}.fdc b{display:block}
+.hll{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 106px)}
 </style><script>
 {
 const C={r:'#0b57d0',d:'#0b57d0',t:'#7b1fa2',a:'#37474f',x:'var(--x)'};
@@ -1422,7 +1423,7 @@ const dbKeys=()=>dbP.then(d=>d?new Promise(r=>{try{const q=d.transaction('f').ob
 // ===== Weak-signal support: file queue, saved versions, Low data, connection status =====
 // Every data address carries the file's own checksum (IDX.h[path]=[crc,gzip bytes,raw bytes]) and every download is checked against it.
 // So a file from another version can never slip in under an old name, and a file that did not change is never downloaded twice.
-const PV='e70524fea3',DV='b2616d3fcf',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
+const PV='aaa041481f',DV='b2616d3fcf',IX='data/idx.json',CLF=['zones','blm','fs','no','ex','loc','city','st','sea'].map(n=>`data/${n}.json`);
 const lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let zOK=false,idxUp=()=>{};const idxP=new Promise(r=>idxUp=r),noSig=()=>navigator.onLine===false;
 // every closure file is in: the only state in which green may be drawn or "open" said
@@ -2269,9 +2270,13 @@ function fdDraw(){if($('fd').hidden)return;const m=fdMe(),seg=(k,v,L)=>`<div cla
  const O=P.map((p,i)=>[p,i,hav(m[0],m[1],p[3],p[4]),spotStat(p)]).filter(([p,,,k])=>(p[1]==='d'||p[1]==='r')&&k[0]!=='no').sort((a,b)=>a[2]-b[2]).slice(0,10);
  h+=`<h3>Nearest areas and ranges</h3><p class="fdn">The exact place to stand isn't worked out yet</p><ul class="fdl">${O.map(([p,i,d,k])=>`<li><button data-fp="${i}"><b>${esc(p[0])}</b><span>${p[1]==='r'?'Shooting range':k[1]}${GETIN[p[0]]?', '+GETIN[p[0]][1].toLowerCase():''}</span></button><i>${fmtMi(d)}</i></li>`).join('')}</ul>`;
  $('fdb').innerHTML=`<p class="fdn">Straight-line miles from ${m[2]?'you':'the middle of the map. Turn on GPS to measure from you'}</p>`+h}
+// live USGS heights along the line, the same test as the shot-line tool
+const fdH={};async function fdHill(i){const s=FDD.s[i],a=[s[4],s[5]],b=[s[6],s[7]],D=hav(...a,...b)*1609.34,X=[mX(a[1]),mX(b[1])],Y=[mY(a[0]),mY(b[0])],f=1+200/D,ex=X[0]+(X[1]-X[0])*f,ey=Y[0]+(Y[1]-Y[0])*f,m=30;
+ const g=await hlGet([Math.min(X[0],ex)-m,Math.min(Y[0],ey)-m,Math.max(X[0],ex)+m,Math.max(Y[0],ey)+m],'fd',16384,8,60),B=hlBack(hlProf(g,a,b));return B}
+const fdHT=B=>B.k==='hill'||B.k==='gentle'?`<b>${B.k==='hill'?'Hill confirmed':'Rises gently'}</b>USGS heights: up ${hlFt10(B.up)} ft within ${hlYd(B.far)} yd behind the target`:B.k==='unk'?'<b>Hill not checked</b>Heights are missing here':'<b>Weak backstop</b>A miss can go over it. Pick another spot';
 async function fdSheet(i){const s=FDD.s[i],n=++ptN,[k,,pa,po,a,o,ta,to,az,td,w,cl,up,pv]=s;FDS=s;PIN=null;fdShow(false);
  const dist=td.map(x=>x+'').join(' or '),gt=k==='T',shut=gt&&fdGate(),draw=(q,t,top,fw)=>{shOpen(`<h2>${fdNm(s)}</h2>${q?pill(q,t):'<span class="pl p-w">Checking…</span>'}<span class="ty">BLM land</span><div class="gi gi-${fdKind[k][1]}"><b>${gt?'Drive in':'Park by the road'}, then walk ${w} yd</b><span>${gt?`${shut?'Cars are shut out in this season. ':''}Behind a BLM gate that closes Apr 15 and reopens around mid October. ${linkTel('Call first: 831-582-2200')}. Reports say the road gets rough uphill`:k==='C'?'Panoche Rd is dirt here and can\'t be driven when wet. Room to pull over isn\'t confirmed':'Room to pull over isn\'t confirmed'}</span></div>
- <ul class="ln">${top.map(x=>`<li class="b">${esc(x)}</li>`).join('')}<li><b>Aim ${cmp(az)}</b> into the hill. Target at ${dist} yd. The hill climbs about ${Math.round(up/10)*10} ft behind it</li><li>The walk (straight line) ${Math.abs(cl)<15?'is nearly flat':cl>0?`climbs about ${Math.round(cl/10)*10} ft`:`drops about ${Math.round(-cl/10)*10} ft, so you climb back out`}. ${fdSun(az)}</li><li>Nearest non-BLM land: ${pv>1760?(pv/1760).toFixed(1)+' mi':Math.round(pv/10)*10+' yd'}. No mapped road or trail on the line of fire, up to 400 yd past the target</li><li class="b">Found from maps, not visited. Look for people, cattle, houses and trails before you shoot</li>${fw}${coLi(a,o)}<li class="hlc fdc"><span><b>Check the hill</b>Live USGS heights along this line</span><button class="btn o" data-fsl="${i}">Check</button></li>${gearLi(a,o,q||'check','BLM',null,null)}${hospLi(a,o)}</ul>
+ <ul class="ln">${top.map(x=>`<li class="b">${esc(x)}</li>`).join('')}<li><b>Aim ${cmp(az)}</b> into the hill. Target at ${dist} yd. The hill climbs about ${Math.round(up/10)*10} ft behind it</li><li>The walk (straight line) ${Math.abs(cl)<15?'is nearly flat':cl>0?`climbs about ${Math.round(cl/10)*10} ft`:`drops about ${Math.round(-cl/10)*10} ft, so you climb back out`}. ${fdSun(az)}</li><li>Nearest non-BLM land: ${pv>1760?(pv/1760).toFixed(1)+' mi':Math.round(pv/10)*10+' yd'}. No mapped road or trail on the line of fire, up to 400 yd past the target</li><li class="b">Found from maps, not visited. Look for people, cattle, houses and trails before you shoot</li>${fw}${coLi(a,o)}<li class="hlc fdc"><span id="fdh">${fdH[i]||'<b>Checking the hill…</b>Live USGS heights'}</span><button class="btn o" data-fsl="${i}">Side view</button></li>${gearLi(a,o,q||'check','BLM',null,null)}${hospLi(a,o)}</ul>
  <div class="ac"><button class="btn" data-dr="${pa},${po}" data-nm="${fdNm(s)}: park here">Directions</button><button class="btn o" data-c150="${a},${o}">Check buildings</button><button class="btn o" data-pl="${a},${o}" data-nm="${fdNm(s)}">Save</button></div><div id="c150"></div>${grCard(a,o,q)}`)};
  draw('','',[],'');fdFit();redraw();let r;try{r=await statAt(a,o)}catch(e){r={k:'check',why:['Land and closures not checked'],fw:[],fwBad:true}}
  if(n!==ptN||sh.hidden)return;if(!r.cl)clRe(n,()=>fdSheet(i));const fw=r.fwBad?FWNO:FWOK;
@@ -2279,7 +2284,7 @@ async function fdSheet(i){const s=FDD.s[i],n=++ptN,[k,,pa,po,a,o,ta,to,az,td,w,c
  else if(r.k==='no')draw('no','No shooting',r.why.slice(0,2),'');
  else if(fdGate())draw('check','Check first',['BLM bans target shooting here in fire season. In 2026 the ban lasted until Oct 26'],fw);
  else if(r.k!=='open')draw('check','Check first',r.why.slice(0,2),fw);
- else draw('open','Usually open',[],fw);fdFit()}
+ else draw('open','Usually open',[],fw);fdFit();if(!fdH[i]){let t;try{t=fdHT(await fdHill(i));fdH[i]=t}catch(e){t='<b>Hill not checked</b>Heights didn\'t load'}if(n===ptN&&$('fdh'))$('fdh').innerHTML=t}}
 // show parking, the walk and the target above the card
 function fdFit(){if(!FDS)return;const s=FDS,b=$('box').getBoundingClientRect(),q=sh.getBoundingClientRect(),wide=q.width<b.width-40,x0=wide?q.right-b.left:0,y1=wide?b.height:q.top-b.top,Q=[[s[2],s[3]],[s[4],s[5]],[s[6],s[7]]].map(p=>px(p[0],p[1])),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),cx=(Math.min(...X)+Math.max(...X))/2,cy=(Math.min(...Y)+Math.max(...Y))/2,u=Math.max((Math.max(...X)-Math.min(...X))/(b.width-x0-150),(Math.max(...Y)-Math.min(...Y))/Math.max(60,y1-210));
  vb=[cx-(x0+(b.width-x0-50)/2)*u,cy-(125+(y1-20))/2*u,b.width*u,b.height*u];auto=false;setVB()}
